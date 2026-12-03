@@ -1,27 +1,38 @@
 
-<main class="resume">
-  <app-header
-    [fullName]="fullName"
-    [location]="location"
-    [email]="email"
-    [phone]="phone"
-    [profile]="profile"
-  />
+<div class="app-container">
 
-  <app-profile-card />
+  <nav class="navbar">
+    <a routerLink="/" class="brand">
+      <span class="brand-icon">KR.</span>
+      <span class="brand-text">MY PORTFOLIO</span>
+    </a>
 
-  <app-skills
-    [skills]="skills"
-    (skillSelected)="onSkillSelected($event)"
-  />
+    <div class="nav-links">
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        Home
+      </a>
 
-  <section class="interaction">
-    <h2 class="section-title">Angular Interaction</h2>
-    <p>{{ message }}</p>
-  </section>
+      <a
+        routerLink="/data-binding"
+        routerLinkActive="active"
+      >
+        Data Binding
+      </a>
 
-  <app-footer
-    [fullName]="fullName"
-    [proficiencies]="proficiencies"
-  />
-</main>
+      <a
+        routerLink="/directives"
+        routerLinkActive="active"
+      >
+        Directives
+      </a>
+    </div>
+
+  </nav>
+
+  <router-outlet />
+
+</div>

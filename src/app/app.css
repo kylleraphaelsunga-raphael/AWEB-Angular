@@ -1,157 +1,107 @@
 
-/* Main Portfolio Container */
-.resume {
-  position: relative;
+/* Main Application Layout */
+.app-container {
+  min-height: 100vh;
+  padding: 25px 20px;
+}
+
+/* Navigation Bar */
+.navbar {
   max-width: 1050px;
-  margin: 55px auto;
-  padding: 48px;
-  overflow: hidden;
+  margin: 0 auto;
+  padding: 14px 22px;
 
-  color: var(--text-primary);
-  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
-  line-height: 1.75;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
 
-  background: rgba(255, 255, 255, 0.96);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  border-radius: 24px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
 
-  box-shadow:
-    0 25px 70px rgba(15, 35, 80, 0.10),
-    0 2px 8px rgba(15, 35, 80, 0.04);
+  box-shadow: 0 8px 25px rgba(15, 35, 80, 0.07);
 }
 
-/* Shared Section Styling */
-section {
-  margin: 40px 0;
+/* Portfolio Branding */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  text-decoration: none;
 }
 
-section h2,
-.section-title {
-  color: var(--primary-dark);
-  padding-bottom: 12px;
-  margin-bottom: 22px;
-  border-bottom: 1px solid var(--border);
-  font-size: 1.12rem;
-  font-weight: 800;
-  letter-spacing: 1.3px;
-  text-transform: uppercase;
-}
-
-/* Section Paragraphs */
-section p {
-  color: #475569;
-  text-align: justify;
-}
-
-/* Angular Interaction Panel */
-.interaction {
-  position: relative;
-  overflow: hidden;
-  padding: 28px;
-  border: 1px solid #bfdbfe;
-  border-radius: 18px;
-
-  background:
-    radial-gradient(circle at 100% 0%, rgba(96, 165, 250, 0.20), transparent 40%),
-    linear-gradient(135deg, #eff6ff, #f8fbff);
-
-  box-shadow: 0 8px 25px rgba(30, 64, 175, 0.06);
-}
-
-.interaction::after {
-  content: '</>';
-  position: absolute;
-  right: 22px;
-  top: 5px;
-  color: rgba(37, 99, 235, 0.07);
-  font-size: 5rem;
-  font-weight: 900;
-  pointer-events: none;
-}
-
-.interaction h2 {
-  position: relative;
-  z-index: 1;
-  margin-top: 0;
-}
-
-.interaction p {
-  position: relative;
-  z-index: 1;
-  margin-bottom: 0;
-  padding: 16px 20px;
-
-  color: var(--primary-dark);
-  text-align: left;
-  font-weight: 600;
-
-  border: 1px solid #dbeafe;
-  border-left: 4px solid var(--primary);
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.85);
-}
-
-/* Buttons */
-button {
-  border: 1px solid transparent;
-  border-radius: 10px;
-  padding: 12px 24px;
-
+.brand-icon {
+  padding: 9px 11px;
   color: white;
   background: linear-gradient(135deg, #2563eb, #1e3a8a);
+  border-radius: 10px;
 
-  cursor: pointer;
-  font-size: 0.95rem;
-  font-weight: 700;
-
-  box-shadow: 0 5px 14px rgba(37, 99, 235, 0.18);
-
-  transition: transform 0.25s ease,
-    box-shadow 0.25s ease,
-    filter 0.25s ease;
+  font-size: 1.1rem;
+  font-weight: 800;
 }
 
-button:hover {
-  transform: translateY(-3px);
-  filter: brightness(1.08);
-  box-shadow: 0 9px 22px rgba(37, 99, 235, 0.25);
+.brand-text {
+  color: #1e3a8a;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
 }
 
-button:active {
-  transform: translateY(0);
+/* Navigation Links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-button:focus-visible {
-  outline: 3px solid #93c5fd;
-  outline-offset: 4px;
+.nav-links a {
+  padding: 11px 17px;
+
+  color: #475569;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 650;
+
+  border-radius: 10px;
+  transition: 0.25s ease;
 }
 
-/* Responsive Design */
-@media (max-width: 768px) {
-  .resume {
-    margin: 24px 16px;
-    padding: 32px 26px;
-    border-radius: 18px;
-  }
+.nav-links a:hover {
+  color: #2563eb;
+  background: #eff6ff;
 }
 
+.nav-links a.active {
+  color: white;
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  box-shadow: 0 5px 14px rgba(37, 99, 235, 0.2);
+}
+
+/* Responsive Navigation */
 @media (max-width: 600px) {
-  .resume {
-    margin: 12px;
-    padding: 23px 18px;
-    border-radius: 15px;
+  .app-container {
+    padding: 15px 10px;
   }
 
-  section {
-    margin: 30px 0;
+  .navbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
   }
 
-  section h2,
-  .section-title {
-    font-size: 1rem;
+  .brand {
+    justify-content: center;
   }
 
-  .interaction {
-    padding: 20px;
+  .nav-links {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .nav-links a {
+    padding: 9px 12px;
+    font-size: 0.82rem;
   }
 }

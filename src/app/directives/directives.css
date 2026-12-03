@@ -1,0 +1,120 @@
+
+.directive-card {
+  margin: 30px 0;
+  padding: 28px;
+
+  background: #ffffff;
+  border: 1px solid #dbeafe;
+  border-radius: 16px;
+
+  box-shadow: 0 8px 25px rgba(15, 35, 80, 0.06);
+}
+
+.directive-card h2 {
+  color: #1e40af;
+  margin-top: 0;
+  font-size: 1.1rem;
+}
+
+.directive-card p {
+  color: #475569;
+}
+
+.project-list,
+.proficiency-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.project-item,
+.proficiency-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+
+  background: #f8fbff;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+}
+
+.project-number {
+  color: #2563eb;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.project-item h3 {
+  margin: 0 0 5px;
+  color: #1e3a8a;
+}
+
+.project-item p {
+  margin: 0;
+}
+
+.empty-message {
+  margin-top: 20px;
+  padding: 16px;
+  background: #eff6ff;
+  border-radius: 10px;
+}
+
+.filter-control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.directive-card label {
+  color: #1e3a8a;
+  font-weight: 700;
+}
+
+.directive-card select {
+  padding: 11px 14px;
+  color: #1e3a8a;
+  background: #ffffff;
+  border: 1px solid #bfdbfe;
+  border-radius: 9px;
+  font: inherit;
+}
+
+.proficiency-item {
+  justify-content: space-between;
+}
+
+.level-label {
+  padding: 6px 12px;
+  color: #1d4ed8;
+  background: #dbeafe;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.level-description {
+  margin-top: 20px;
+  padding: 18px;
+  background: #eff6ff;
+  border-left: 4px solid #2563eb;
+  border-radius: 10px;
+}
+
+@media (max-width: 600px) {
+  .directive-card {
+    padding: 20px;
+  }
+
+  .project-item {
+    align-items: flex-start;
+  }
+
+  .proficiency-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,61 @@
+
+<main class="resume">
+
+  <section>
+    <h1 class="section-title">{{ pageTitle }}</h1>
+    <p>
+      This page demonstrates the four main types of Angular data binding.
+    </p>
+  </section>
+
+  <section class="binding-card">
+    <h2>1. Interpolation</h2>
+    <p>My selected skill is: {{ skillName }}</p>
+    <p>My current skill level is: {{ skillLevel }}%</p>
+  </section>
+
+  <section class="binding-card">
+    <h2>2. Property Binding</h2>
+    <label>Skill Progress</label>
+    <progress [value]="skillLevel" max="100"></progress>
+    <p>Current progress: {{ skillLevel }}%</p>
+  </section>
+
+  <section class="binding-card">
+    <h2>3. Event Binding</h2>
+    <p>Adjust your Angular skill level.</p>
+
+    <div class="button-group">
+      <button (click)="decrease()">Decrease</button>
+      <button (click)="increase()">Increase</button>
+    </div>
+
+    <p>Current level: {{ skillLevel }}%</p>
+  </section>
+
+  <section class="binding-card">
+    <h2>4. Two-Way Binding</h2>
+
+    <label for="visitorName">Your Name</label>
+    <input
+      id="visitorName"
+      type="text"
+      [(ngModel)]="visitorName"
+      placeholder="Enter your name"
+    />
+
+    <label for="visitorMessage">Your Message</label>
+    <textarea
+      id="visitorMessage"
+      [(ngModel)]="visitorMessage"
+      placeholder="Write a short message"
+    ></textarea>
+
+    <div class="live-preview">
+      <h3>Live Preview</h3>
+      <p>Hello, {{ visitorName || 'Visitor' }}!</p>
+      <p>{{ visitorMessage || 'Your message will appear here.' }}</p>
+    </div>
+  </section>
+
+</main>
