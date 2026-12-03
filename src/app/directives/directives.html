@@ -1,88 +1,95 @@
 
 <main class="resume">
 
-  <section>
-    <h1 class="section-title">Angular Control Flow</h1>
+  <section class="page-intro">
+    <h1 class="section-title">Angular Directives and Control Flow</h1>
     <p>
-      This page demonstrates Angular's built-in control flow using
-      &#64;if, &#64;for, and &#64;switch.
+      This page demonstrates Angular's built-in control flow blocks.
+      These features allow the application to display content based on
+      conditions, repeat information from a list, and handle different
+      cases depending on the selected value.
     </p>
   </section>
 
-  <!-- A. @if - Show and Hide Projects -->
+  <!-- A. @if - Conditional Display -->
   <section class="directive-card">
     <h2>A. &#64;if - Conditional Display</h2>
 
-    <p>Show or hide my personal and school projects.</p>
+    <p>
+      The &#64;if block checks a condition before displaying content.
+      Use the button to show or hide the project list.
+    </p>
 
-    <button (click)="toggleProjects()">
+    <button type="button" (click)="toggleProjects()">
       {{ showProjects ? 'Hide Projects' : 'Show Projects' }}
     </button>
 
     @if (showProjects) {
-      <div class="project-list">
-
-        @for (project of projects; track project.name; let i = $index) {
-          <div class="project-item">
-            <span class="project-number">0{{ i + 1 }}</span>
-
-            <div>
-              <h3>{{ project.name }}</h3>
-              <p>{{ project.description }}</p>
-              <p>
-                <strong>Technologies:</strong>
-                {{ project.technologies }}
-              </p>
-            </div>
-          </div>
-        } @empty {
-          <p class="empty-message">No projects available.</p>
-        }
-
-      </div>
+      <p class="status-message success">
+        Your projects are currently visible.
+      </p>
     } @else {
-      <p class="empty-message">
-        Your projects are currently hidden.
+      <p class="status-message muted">
+        Your projects are hidden. Click the button to display them again.
       </p>
     }
   </section>
 
   <!-- B. @for - Repeating Elements -->
-  <section class="directive-card">
-    <h2>B. &#64;for - Repeating Elements</h2>
+  @if (showProjects) {
+    <section class="directive-card">
+      <h2>B. &#64;for - Repeating Elements</h2>
 
-    <p>My school and personal projects:</p>
+      <p>
+        The &#64;for block displays each project from an array.
+        The track expression identifies each project using its name,
+        while $index provides its position in the list.
+      </p>
 
-    <div class="project-list">
+      <div class="project-list">
+        @for (project of projects; track project.name; let i = $index) {
+          <article class="project-item">
+            <span class="project-number">
+              {{ (i + 1).toString().padStart(2, '0') }}
+            </span>
 
-      @for (project of projects; track project.name; let i = $index) {
-        <div class="project-item">
-          <span class="project-number">0{{ i + 1 }}</span>
+            <div class="project-content">
+              <h3>{{ project.name }}</h3>
 
-          <div>
-            <h3>{{ project.name }}</h3>
-            <p>{{ project.description }}</p>
-            <p>
-              <strong>Technologies:</strong>
-              {{ project.technologies }}
-            </p>
-          </div>
-        </div>
-      } @empty {
-        <p class="empty-message">No projects available.</p>
-      }
+              <p>{{ project.description }}</p>
 
-    </div>
-  </section>
+              <div class="technology-line">
+                <span>TECHNOLOGIES USED</span>
+                <strong>{{ project.technologies }}</strong>
+              </div>
+            </div>
+          </article>
+        } @empty {
+          <p class="empty-message">
+            No projects are currently available.
+          </p>
+        }
+      </div>
+
+      <p class="hint">
+        {{ projects.length }} projects displayed.
+        The $index variable starts at 0.
+      </p>
+    </section>
+  }
 
   <!-- C. @switch - Conditional Cases -->
   <section class="directive-card">
     <h2>C. &#64;switch - Proficiency Levels</h2>
 
-    <p>Select a proficiency level to see its corresponding description.</p>
+    <p>
+      The &#64;switch block checks each tool's proficiency level
+      and displays the corresponding description.
+      Select a level to filter the list.
+    </p>
 
     <div class="filter-control">
-      <label for="levelFilter">Select Proficiency:</label>
+      <label for="levelFilter">Filter by proficiency:</label>
 
       <select id="levelFilter" [(ngModel)]="selectedLevel">
         @for (level of levels; track level) {
@@ -91,51 +98,43 @@
       </select>
     </div>
 
-    @switch (selectedLevel) {
-      @case ('Beginner') {
-        <div class="level-description">
-          <span class="level-label">Beginner</span>
-          <h3>Learning the Fundamentals</h3>
-          <p>
-            I understand the basic concepts and am still learning
-            how to apply them in projects.
-          </p>
-        </div>
-      }
+    <ul class="proficiency-list">
+      @for (item of filteredProficiencies(); track item.tool) {
+        <li class="proficiency-item">
+          <strong>{{ item.tool }}</strong>
 
-      @case ('Intermediate') {
-        <div class="level-description">
-          <span class="level-label">Intermediate</span>
-          <h3>Applying My Skills</h3>
-          <p>
-            I can use these skills in projects and solve
-            common development problems.
-          </p>
-        </div>
-      }
+          @switch (item.level) {
+            @case ('Beginner') {
+              <span class="level-label beginner">
+                Beginner · Still learning the fundamentals
+              </span>
+            }
 
-      @case ('Advanced') {
-        <div class="level-description">
-          <span class="level-label">Advanced</span>
-          <h3>Confident and Experienced</h3>
-          <p>
-            I have strong knowledge and can work confidently
-            with these tools.
-          </p>
-        </div>
-      }
+            @case ('Intermediate') {
+              <span class="level-label intermediate">
+                Intermediate · Comfortable applying the skills
+              </span>
+            }
 
-      @default {
-        <div class="level-description">
-          <span class="level-label">All Levels</span>
-          <h3>My Technical Proficiency</h3>
-          <p>
-            Choose Beginner, Intermediate, or Advanced
-            to view the corresponding proficiency description.
-          </p>
-        </div>
+            @case ('Advanced') {
+              <span class="level-label advanced">
+                Advanced · Confident using the tools
+              </span>
+            }
+
+            @default {
+              <span class="level-label">
+                Level not specified
+              </span>
+            }
+          }
+        </li>
+      } @empty {
+        <li class="empty-message">
+          No tools found at the {{ selectedLevel }} level.
+        </li>
       }
-    }
+    </ul>
 
   </section>
 

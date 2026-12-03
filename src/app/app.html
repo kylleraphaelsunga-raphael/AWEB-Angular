@@ -1,10 +1,11 @@
-
 <div class="app-container">
-
-  <nav class="navbar">
-    <a routerLink="/" class="brand">
+  <nav class="navbar" aria-label="Main navigation">
+    <a routerLink="/" class="brand" aria-label="Go to home page">
       <span class="brand-icon">KR.</span>
-      <span class="brand-text">MY PORTFOLIO</span>
+      <span class="brand-copy">
+        <span class="brand-text">KYLLE RAPHAEL</span>
+        <span class="brand-caption">PERSONAL PORTFOLIO</span>
+      </span>
     </a>
 
     <div class="nav-links">
@@ -12,27 +13,17 @@
         routerLink="/"
         routerLinkActive="active"
         [routerLinkActiveOptions]="{ exact: true }"
-      >
-        Home
-      </a>
+      >Home</a>
 
-      <a
-        routerLink="/data-binding"
-        routerLinkActive="active"
-      >
+      <a routerLink="/data-binding" routerLinkActive="active">
         Data Binding
       </a>
 
-      <a
-        routerLink="/directives"
-        routerLinkActive="active"
-      >
+      <a routerLink="/directives" routerLinkActive="active">
         Directives
       </a>
     </div>
-
   </nav>
 
   <router-outlet />
-
 </div>

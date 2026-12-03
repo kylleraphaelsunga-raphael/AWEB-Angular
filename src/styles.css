@@ -1,22 +1,21 @@
-
-/* Global Design System */
+/* Global design system */
 :root {
-  --primary: #2563eb;
-  --primary-dark: #172554;
-  --primary-light: #dbeafe;
-  --accent: #60a5fa;
-  --accent-bright: #38bdf8;
-
-  --background: #eaf0f9;
+  --navy: #14243d;
+  --navy-soft: #233b5d;
+  --blue: #3568d4;
+  --blue-dark: #2854b5;
+  --blue-soft: #eaf1ff;
+  --sky: #dceaff;
+  --page: #f4f7fc;
   --surface: #ffffff;
-  --surface-soft: #f5f8ff;
-
-  --text-primary: #172554;
-  --text-secondary: #64748b;
-  --border: #e2e8f0;
-
-  --shadow: 0 12px 35px rgba(15, 35, 80, 0.08);
-  --shadow-hover: 0 18px 40px rgba(30, 64, 175, 0.14);
+  --surface-muted: #f8faff;
+  --text: #26364d;
+  --muted: #718096;
+  --border: #e5ebf4;
+  --shadow: 0 18px 48px rgba(25, 45, 78, 0.08);
+  --shadow-soft: 0 8px 24px rgba(25, 45, 78, 0.055);
+  --radius-lg: 22px;
+  --radius-md: 16px;
 }
 
 * {
@@ -29,94 +28,106 @@ html {
 
 body {
   margin: 0;
-  padding: 0;
-  color: var(--text-primary);
-  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
-  line-height: 1.7;
-
+  color: var(--text);
   background:
-    radial-gradient(circle at 10% 10%, rgba(96, 165, 250, 0.16), transparent 28%),
-    radial-gradient(circle at 90% 80%, rgba(59, 130, 246, 0.12), transparent 30%),
-    #eaf0f9;
+    radial-gradient(circle at 8% 4%, rgba(100, 149, 237, 0.10), transparent 25rem),
+    radial-gradient(circle at 94% 40%, rgba(125, 170, 235, 0.10), transparent 28rem),
+    var(--page);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
 }
 
-/* Shared Sections */
-section {
-  margin: 38px 0;
+button,
+input,
+textarea,
+select {
+  font: inherit;
 }
 
-/* Section Headings */
-.section-title {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--primary-dark);
-  padding-bottom: 12px;
-  margin-bottom: 22px;
-  border-bottom: 1px solid var(--border);
-  font-size: 1.12rem;
-  font-weight: 800;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
-}
-
-.section-title::before {
-  content: '';
-  display: block;
-  width: 5px;
-  height: 23px;
-  border-radius: 5px;
-  background: linear-gradient(180deg, #3b82f6, #1e3a8a);
-}
-
-/* Links */
-a {
-  color: var(--primary);
-  transition: color 0.25s ease;
-}
-
-a:hover {
-  color: var(--accent-bright);
-}
-
-/* Text Selection */
-::selection {
-  color: white;
-  background: var(--primary);
-}
-
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 9px;
-}
-
-::-webkit-scrollbar-track {
-  background: #eaf0f9;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #93b4e8;
-  border-radius: 20px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--primary);
-}
-
-/* Smooth Element Transitions */
 button,
 a {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Responsive */
+a {
+  color: var(--blue);
+}
+
+::selection {
+  color: #fff;
+  background: var(--blue);
+}
+
+section {
+  margin: 34px 0;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0 0 18px;
+  padding: 0 0 13px;
+  color: var(--navy);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.section-title::before {
+  width: 4px;
+  height: 19px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #78a7ff, var(--blue));
+  content: "";
+}
+
+button {
+  border: 0;
+  border-radius: 11px;
+  padding: 11px 18px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+  box-shadow: 0 6px 16px rgba(53, 104, 212, 0.18);
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(53, 104, 212, 0.23);
+  filter: brightness(1.04);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid rgba(91, 145, 245, 0.45);
+  outline-offset: 3px;
+}
+
 @media (max-width: 600px) {
   body {
-    font-size: 0.94rem;
+    font-size: 14px;
+  }
+
+  section {
+    margin: 27px 0;
   }
 
   .section-title {
-    font-size: 1rem;
+    font-size: 0.82rem;
   }
 }
 
@@ -125,7 +136,7 @@ a {
   *::before,
   *::after {
     scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

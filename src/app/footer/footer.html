@@ -1,30 +1,41 @@
+<footer class="portfolio-footer">
+  <section class="proficiency-section">
+    <div class="footer-heading">
+      <div>
+        <span class="eyebrow">TOOLS AND TECHNOLOGIES</span>
+        <h2 class="section-title">Technical Proficiencies</h2>
+      </div>
+      <span class="footer-count">{{ proficiencies().length }} skills</span>
+    </div>
 
-<footer>
-  <section>
-    <h2 class="section-title">Technical Proficiencies</h2>
-
-    <table>
-      <thead>
-        <tr>
-          <th>Tool</th>
-          <th>Level</th>
-        </tr>
-      </thead>
-
-      <tbody>
-        @for (item of proficiencies(); track item.tool) {
+    <div class="table-wrap">
+      <table>
+        <thead>
           <tr>
-            <td>{{ item.tool }}</td>
-            <td>
-              <span class="level">{{ item.level }}</span>
-            </td>
+            <th>Technology</th>
+            <th>Current Level</th>
           </tr>
-        }
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          @for (item of proficiencies(); track item.tool) {
+            <tr>
+              <td>{{ item.tool }}</td>
+              <td>
+                <span class="level" [class.beginner]="item.level === 'Beginner'"
+                  [class.intermediate]="item.level === 'Intermediate'"
+                  [class.advanced]="item.level === 'Advanced'">
+                  {{ item.level }}
+                </span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
   </section>
 
-  <p class="copyright">
-    &copy; {{ year }} {{ fullName() }}. Built with Angular.
-  </p>
+  <div class="copyright">
+    <span>Designed and developed by {{ fullName() }}</span>
+    <span>© {{ year }} · Built with Angular</span>
+  </div>
 </footer>

@@ -1,14 +1,18 @@
-
 <header class="intro">
+  <span class="intro-label">WEB DEVELOPMENT STUDENT</span>
   <h1>{{ fullName() }}</h1>
-  <p>
-    {{ location() }} |
-    {{ phone() }} |
-    <a [href]="'mailto:' + email()">{{ email() }}</a>
+  <p class="intro-summary">
+    Building my skills in web development, one project at a time.
   </p>
+
+  <div class="contact-row">
+    <span>{{ location() }}</span>
+    <span>{{ phone() }}</span>
+    <a [href]="'mailto:' + email()">{{ email() }}</a>
+  </div>
 </header>
 
-<section>
+<section class="profile-intro">
   <h2 class="section-title">Personal Profile</h2>
   <p>{{ profile() }}</p>
 </section>

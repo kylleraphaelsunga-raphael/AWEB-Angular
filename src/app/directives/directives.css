@@ -1,116 +1,440 @@
 
+/* ================================
+   DIRECTIVES PAGE CONTAINER
+================================ */
+
+.resume {
+  max-width: 1120px;
+  margin: 16px auto 30px;
+  padding: 30px 38px 38px;
+  border: 1px solid rgba(226, 234, 246, 0.95);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: var(--shadow);
+}
+
+/* ================================
+   PAGE INTRODUCTION
+================================ */
+
+.page-intro {
+  margin: 0 0 28px;
+  padding: 0 0 24px;
+  border-bottom: 1px solid #e9eef6;
+}
+
+.page-intro::before {
+  display: block;
+  width: 42px;
+  height: 4px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #477fe7, #83aaf0);
+  content: "";
+}
+
+.section-title {
+  margin: 0 0 10px;
+  color: var(--navy);
+  font-size: clamp(1.9rem, 4vw, 2.5rem);
+  font-weight: 850;
+  letter-spacing: -0.05em;
+  line-height: 1.2;
+}
+
+.page-intro .lead,
+.page-intro p {
+  max-width: 760px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.8;
+}
+
+/* ================================
+   DEMONSTRATION CARDS
+================================ */
+
 .directive-card {
-  margin: 30px 0;
-  padding: 28px;
+  position: relative;
+  margin: 20px 0;
+  padding: 27px;
+  border: 1px solid #e5ebf5;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #ffffff, #fbfcff);
+  box-shadow: 0 5px 18px rgba(30, 55, 90, 0.045);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
 
-  background: #ffffff;
-  border: 1px solid #dbeafe;
-  border-radius: 16px;
-
-  box-shadow: 0 8px 25px rgba(15, 35, 80, 0.06);
+.directive-card:hover {
+  border-color: #d5e2f5;
+  box-shadow: 0 9px 24px rgba(30, 55, 90, 0.065);
 }
 
 .directive-card h2 {
-  color: #1e40af;
-  margin-top: 0;
-  font-size: 1.1rem;
+  margin: 0 0 12px;
+  color: var(--navy);
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.5;
 }
 
-.directive-card p {
-  color: #475569;
+.directive-card h2 code {
+  padding: 3px 7px;
+  border: 1px solid #dce8fc;
+  border-radius: 6px;
+  color: #3868bd;
+  background: #edf4ff;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.9em;
 }
 
-.project-list,
-.proficiency-list {
+.directive-card > p {
+  margin: 0 0 17px;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.75;
+}
+
+/* ================================
+   BUTTON
+================================ */
+
+.directive-card button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 2px 0 15px;
+  padding: 11px 18px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #477fe7, #315fb8);
+  box-shadow: 0 5px 12px rgba(53, 104, 212, 0.17);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 750;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.directive-card button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 17px rgba(53, 104, 212, 0.23);
+}
+
+.directive-card button:active {
+  transform: translateY(0);
+}
+
+/* ================================
+   CONDITIONAL STATUS MESSAGES
+================================ */
+
+.status-message {
+  margin: 4px 0 0;
+  padding: 12px 15px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.status-message.success {
+  border: 1px solid #d2eadc;
+  color: #28734e;
+  background: #f0faf4;
+}
+
+.status-message.muted {
+  border: 1px solid #e0e7f1;
+  color: #718096;
+  background: #f7f9fc;
+}
+
+/* ================================
+   PROJECT LIST
+================================ */
+
+.project-list {
   display: grid;
   gap: 12px;
-  margin-top: 22px;
+  margin-top: 19px;
 }
 
-.project-item,
-.proficiency-item {
+.project-item {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 16px;
+  min-width: 0;
   padding: 18px;
+  border: 1px solid #e8edf5;
+  border-radius: 13px;
+  background: #ffffff;
+  transition: transform 180ms ease, border-color 180ms ease,
+    box-shadow 180ms ease;
+}
 
-  background: #f8fbff;
-  border: 1px solid #dbeafe;
-  border-radius: 12px;
+.project-item:hover {
+  transform: translateY(-2px);
+  border-color: #cbdcf5;
+  box-shadow: 0 8px 19px rgba(38, 72, 125, 0.065);
 }
 
 .project-number {
-  color: #2563eb;
-  font-size: 1.3rem;
+  display: grid;
+  width: 39px;
+  height: 39px;
+  flex: 0 0 39px;
+  place-items: center;
+  border: 1px solid #dce8fc;
+  border-radius: 11px;
+  color: #3868bd;
+  background: linear-gradient(145deg, #edf4ff, #e3edff);
+  font-size: 0.75rem;
+  font-weight: 850;
+}
+
+.project-content {
+  min-width: 0;
+}
+
+.project-content h3 {
+  margin: 2px 0 6px;
+  color: var(--navy-soft);
+  font-size: 0.93rem;
   font-weight: 800;
+  letter-spacing: -0.015em;
 }
 
-.project-item h3 {
-  margin: 0 0 5px;
-  color: #1e3a8a;
-}
-
-.project-item p {
+.project-content > p {
   margin: 0;
+  color: #77859a;
+  font-size: 0.79rem;
+  line-height: 1.7;
+}
+
+/* Technologies */
+
+.technology-line {
+  display: grid;
+  gap: 5px;
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px solid #e9eef6;
+}
+
+.technology-line span {
+  color: #9aa6b8;
+  font-size: 0.61rem;
+  font-weight: 850;
+  letter-spacing: 0.11em;
+}
+
+.technology-line strong {
+  color: #536987;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* ================================
+   HINT AND EMPTY MESSAGES
+================================ */
+
+.hint {
+  margin: 17px 0 0 !important;
+  padding-top: 13px;
+  border-top: 1px solid #edf1f7;
+  color: #8996a9 !important;
+  font-size: 0.75rem !important;
 }
 
 .empty-message {
-  margin-top: 20px;
-  padding: 16px;
-  background: #eff6ff;
-  border-radius: 10px;
+  margin: 0;
+  padding: 16px 18px;
+  border: 1px dashed #d4e1f3;
+  border-radius: 11px;
+  color: #718096;
+  background: #f7faff;
+  font-size: 0.81rem;
+  line-height: 1.6;
 }
+
+/* ================================
+   PROFICIENCY FILTER
+================================ */
 
 .filter-control {
   display: flex;
   align-items: center;
-  gap: 12px;
   flex-wrap: wrap;
-  margin-top: 20px;
+  gap: 12px;
+  margin: 19px 0;
+  padding: 15px;
+  border: 1px solid #e7edf7;
+  border-radius: 12px;
+  background: #f8faff;
 }
 
-.directive-card label {
-  color: #1e3a8a;
-  font-weight: 700;
+.filter-control label {
+  color: var(--navy-soft);
+  font-size: 0.8rem;
+  font-weight: 750;
 }
 
-.directive-card select {
-  padding: 11px 14px;
-  color: #1e3a8a;
-  background: #ffffff;
-  border: 1px solid #bfdbfe;
+.filter-control select {
+  min-width: 185px;
+  padding: 10px 34px 10px 13px;
+  border: 1px solid #dce5f2;
   border-radius: 9px;
-  font: inherit;
+  outline: none;
+  color: var(--navy);
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.filter-control select:hover {
+  border-color: #a9c1e8;
+}
+
+.filter-control select:focus {
+  border-color: #7da5e9;
+  box-shadow: 0 0 0 4px rgba(71, 127, 231, 0.11);
+}
+
+/* ================================
+   PROFICIENCY LIST
+================================ */
+
+.proficiency-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .proficiency-item {
+  display: flex;
+  align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid #e8edf5;
+  border-radius: 11px;
+  background: #ffffff;
+  transition: border-color 180ms ease, background 180ms ease;
 }
+
+.proficiency-item:hover {
+  border-color: #d1def1;
+  background: #fcfdff;
+}
+
+.proficiency-item > strong {
+  color: var(--navy-soft);
+  font-size: 0.82rem;
+  font-weight: 750;
+}
+
+/* ================================
+   PROFICIENCY LEVEL LABELS
+================================ */
 
 .level-label {
-  padding: 6px 12px;
-  color: #1d4ed8;
-  background: #dbeafe;
-  border-radius: 20px;
-  font-size: 0.85rem;
-  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 30px;
+  font-size: 0.68rem;
+  font-weight: 750;
+  line-height: 1.4;
 }
 
-.level-description {
-  margin-top: 20px;
-  padding: 18px;
-  background: #eff6ff;
-  border-left: 4px solid #2563eb;
-  border-radius: 10px;
+.level-label.beginner {
+  border-color: #f0dfbd;
+  color: #98631b;
+  background: #fff8e9;
+}
+
+.level-label.intermediate {
+  border-color: #d6e4ff;
+  color: #315fae;
+  background: #eff5ff;
+}
+
+.level-label.advanced {
+  border-color: #ccebdc;
+  color: #26744f;
+  background: #effaf4;
+}
+
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 768px) {
+  .resume {
+    margin: 16px auto 24px;
+    padding: 26px;
+  }
+
+  .directive-card {
+    padding: 23px;
+  }
 }
 
 @media (max-width: 600px) {
+  .resume {
+    margin: 12px 0 20px;
+    padding: 21px 15px;
+  }
+
+  .page-intro {
+    margin-bottom: 22px;
+    padding-bottom: 20px;
+  }
+
+  .section-title {
+    font-size: 1.8rem;
+  }
+
   .directive-card {
-    padding: 20px;
+    margin: 16px 0;
+    padding: 19px 16px;
+    border-radius: 14px;
+  }
+
+  .directive-card h2 {
+    font-size: 1rem;
   }
 
   .project-item {
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .project-number {
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+  }
+
+  .filter-control {
     align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .filter-control select {
+    width: 100%;
   }
 
   .proficiency-item {

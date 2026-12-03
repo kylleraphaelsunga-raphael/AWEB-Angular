@@ -1,61 +1,158 @@
-
 <main class="resume">
 
-  <section>
-    <h1 class="section-title">{{ pageTitle }}</h1>
+  <section class="page-intro">
+    <span class="eyebrow">ANGULAR FUNDAMENTALS</span>
+
+    <h1 class="page-title">{{ pageTitle }}</h1>
+
     <p>
-      This page demonstrates the four main types of Angular data binding.
+      Explore how Angular connects component data with the page through
+      interpolation, property binding, event binding, and two-way binding.
     </p>
   </section>
 
-  <section class="binding-card">
-    <h2>1. Interpolation</h2>
-    <p>My selected skill is: {{ skillName }}</p>
-    <p>My current skill level is: {{ skillLevel }}%</p>
-  </section>
+  <div class="binding-grid">
 
-  <section class="binding-card">
-    <h2>2. Property Binding</h2>
-    <label>Skill Progress</label>
-    <progress [value]="skillLevel" max="100"></progress>
-    <p>Current progress: {{ skillLevel }}%</p>
-  </section>
+    <!-- 1. Interpolation -->
+    <section class="binding-card">
+      <div class="card-topline">
+        <span class="step-number">01</span>
+        <span class="binding-type">TEXT OUTPUT</span>
+      </div>
 
-  <section class="binding-card">
-    <h2>3. Event Binding</h2>
-    <p>Adjust your Angular skill level.</p>
+      <h2>Interpolation</h2>
 
-    <div class="button-group">
-      <button (click)="decrease()">Decrease</button>
-      <button (click)="increase()">Increase</button>
-    </div>
+      <p class="card-description">
+        Display component values directly in the template using double curly braces.
+      </p>
 
-    <p>Current level: {{ skillLevel }}%</p>
-  </section>
+      <div class="example-panel">
+        <span class="example-label">SELECTED SKILL</span>
+        <strong>{{ skillName }}</strong>
 
-  <section class="binding-card">
-    <h2>4. Two-Way Binding</h2>
+        <span class="example-label">CURRENT LEVEL</span>
+        <strong>{{ skillLevel }}%</strong>
+      </div>
+    </section>
 
-    <label for="visitorName">Your Name</label>
-    <input
-      id="visitorName"
-      type="text"
-      [(ngModel)]="visitorName"
-      placeholder="Enter your name"
-    />
+    <!-- 2. Property Binding -->
+    <section class="binding-card">
+      <div class="card-topline">
+        <span class="step-number">02</span>
+        <span class="binding-type">VALUE CONNECTION</span>
+      </div>
 
-    <label for="visitorMessage">Your Message</label>
-    <textarea
-      id="visitorMessage"
-      [(ngModel)]="visitorMessage"
-      placeholder="Write a short message"
-    ></textarea>
+      <h2>Property Binding</h2>
 
-    <div class="live-preview">
-      <h3>Live Preview</h3>
-      <p>Hello, {{ visitorName || 'Visitor' }}!</p>
-      <p>{{ visitorMessage || 'Your message will appear here.' }}</p>
-    </div>
-  </section>
+      <p class="card-description">
+        Connect a component value to an HTML element property.
+      </p>
 
+      <div class="progress-panel">
+        <div class="progress-heading">
+          <span>Angular learning progress</span>
+          <strong>{{ skillLevel }}%</strong>
+        </div>
+
+        <progress [value]="skillLevel" max="100"></progress>
+
+        <span class="progress-caption">
+          Progress updates with the skill level.
+        </span>
+      </div>
+    </section>
+
+    <!-- 3. Event Binding -->
+    <section class="binding-card">
+      <div class="card-topline">
+        <span class="step-number">03</span>
+        <span class="binding-type">USER ACTION</span>
+      </div>
+
+      <h2>Event Binding</h2>
+
+      <p class="card-description">
+        Use click events to update the skill level in the component.
+      </p>
+
+      <div class="level-display">
+        <strong>{{ skillLevel }}<span>%</span></strong>
+        <span>Current skill level</span>
+      </div>
+
+      <div class="button-group">
+        <button
+          type="button"
+          class="secondary-button"
+          (click)="decrease()"
+        >
+          Decrease
+        </button>
+
+        <button
+          type="button"
+          (click)="increase()"
+        >
+          Increase
+        </button>
+      </div>
+
+      <p class="helper-text">
+        The value stays between 0% and 100%.
+      </p>
+    </section>
+
+    <!-- 4. Two-Way Binding -->
+    <section class="binding-card two-way-card">
+      <div class="card-topline">
+        <span class="step-number">04</span>
+        <span class="binding-type">LIVE INPUT</span>
+      </div>
+
+      <h2>Two-Way Binding</h2>
+
+      <p class="card-description">
+        Enter your details and see the preview update as you type.
+      </p>
+
+      <div class="form-preview-grid">
+
+        <div class="binding-form">
+          <label for="visitorName">Your name</label>
+
+          <input
+            id="visitorName"
+            type="text"
+            [(ngModel)]="visitorName"
+            placeholder="Enter your name"
+          />
+
+          <label for="visitorMessage">Your message</label>
+
+          <textarea
+            id="visitorMessage"
+            [(ngModel)]="visitorMessage"
+            placeholder="Write a short message"
+          ></textarea>
+        </div>
+
+        <div class="live-preview">
+          <span class="example-label">LIVE PREVIEW</span>
+
+          <h3>Hello, {{ visitorName || 'Visitor' }}.</h3>
+
+          <p>
+            {{ visitorMessage || 'Your message will appear here as you type.' }}
+          </p>
+
+          <span class="preview-status">
+            <span></span>
+            Updating automatically
+          </span>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
 </main>

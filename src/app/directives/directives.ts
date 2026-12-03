@@ -1,4 +1,3 @@
-
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Proficiency } from '../proficiency';
@@ -12,30 +11,28 @@ import { Proficiency } from '../proficiency';
 export class Directives {
   showProjects = true;
 
-
   projects = [
     {
       name: 'Library Management System',
       technologies: 'Java',
-      description: 'A management system for handling library operations.'
+      description: 'A management system created to handle library operations.'
     },
     {
       name: 'Immunitrack',
       technologies: 'HTML, CSS, JavaScript',
-      description: 'A project developed using basic web development technologies.'
+      description: 'A web project developed using core frontend technologies.'
     },
     {
       name: 'Dine and Seek',
       technologies: 'JavaScript, Node.js, Express.js, MongoDB',
-      description: 'A restaurant management project with database operations and restaurant information.'
+      description: 'A restaurant management project with restaurant information and database operations.'
     },
     {
       name: 'A Day with the Foxes 2027',
       technologies: 'Node.js, Express.js, JavaScript',
-      description: 'A web-based project developed using Node.js, Express.js, and JavaScript.'
+      description: 'A web-based project developed with JavaScript and the Node.js and Express.js environment.'
     }
   ];
-
 
   proficiencies: Proficiency[] = [
     { tool: 'HTML and CSS', level: 'Intermediate' },
@@ -47,7 +44,6 @@ export class Directives {
   ];
 
   selectedLevel = 'All';
-
   levels = ['All', 'Beginner', 'Intermediate', 'Advanced'];
 
   toggleProjects() {

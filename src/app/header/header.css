@@ -1,127 +1,139 @@
-
-/* Hero Header */
 .intro {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-
-  text-align: center;
-  padding: 58px 30px 48px;
-  margin: -48px -48px 45px;
-
-  color: white;
-  background:
-    radial-gradient(ellipse at 85% 10%, rgba(59, 130, 246, 0.42), transparent 40%),
-    radial-gradient(ellipse at 10% 100%, rgba(14, 165, 233, 0.20), transparent 40%),
-    linear-gradient(135deg, #0f1f46, #172554 55%, #1e40af);
-
+  margin: -42px -42px 36px;
+  padding: 55px 38px 42px;
   border-radius: 0 0 24px 24px;
+  color: #fff;
+  text-align: center;
+  background:
+    radial-gradient(circle at 86% 12%, rgba(139, 181, 255, 0.24), transparent 16rem),
+    radial-gradient(circle at 8% 100%, rgba(77, 131, 224, 0.22), transparent 18rem),
+    linear-gradient(135deg, #14243d 0%, #1d3659 58%, #294f8e 100%);
 }
 
-/* Decorative Background Shapes */
-.intro::before {
-  content: '';
+.intro::before,
+.intro::after {
   position: absolute;
   z-index: -1;
-  width: 280px;
-  height: 280px;
-  top: -150px;
-  right: -60px;
-
-  border: 1px solid rgba(147, 197, 253, 0.2);
+  border: 1px solid rgba(210, 228, 255, 0.13);
   border-radius: 50%;
-  box-shadow:
-    0 0 0 30px rgba(147, 197, 253, 0.04),
-    0 0 0 65px rgba(147, 197, 253, 0.03);
+  content: "";
+  pointer-events: none;
+}
+
+.intro::before {
+  width: 260px;
+  height: 260px;
+  top: -160px;
+  right: -45px;
+  box-shadow: 0 0 0 28px rgba(210, 228, 255, 0.035),
+    0 0 0 58px rgba(210, 228, 255, 0.025);
 }
 
 .intro::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  width: 120px;
-  height: 120px;
+  width: 130px;
+  height: 130px;
+  bottom: -90px;
   left: 8%;
-  bottom: -70px;
-
-  border: 1px solid rgba(147, 197, 253, 0.25);
-  border-radius: 50%;
 }
 
-/* Name */
+.intro-label {
+  display: inline-block;
+  margin-bottom: 15px;
+  padding: 6px 12px;
+  border: 1px solid rgba(210, 228, 255, 0.25);
+  border-radius: 30px;
+  color: #d8e6ff;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 0.69rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
 .intro h1 {
   margin: 0;
-  color: #ffffff;
-  font-size: clamp(2rem, 5vw, 3rem);
+  color: #fff;
+  font-size: clamp(2rem, 5vw, 3.15rem);
   font-weight: 850;
-  letter-spacing: -1.3px;
-  line-height: 1.25;
-
-  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.16);
+  letter-spacing: -0.055em;
+  line-height: 1.15;
 }
 
-/* Contact Information */
-.intro p {
-  margin-top: 22px;
-  color: #cbdcf8;
-  font-size: 0.91rem;
-  line-height: 2;
+.intro-summary {
+  margin: 14px 0 22px;
+  color: #d1def3;
+  font-size: 0.96rem;
+}
+
+.contact-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  color: #c5d5ef;
+  font-size: 0.82rem;
+}
+
+.contact-row span,
+.contact-row a {
   overflow-wrap: anywhere;
 }
 
-/* Email Link */
-.intro a {
-  color: #93c5fd;
+.contact-row a {
+  color: #a9caff;
+  font-weight: 700;
   text-decoration: none;
-  font-weight: 650;
-  transition: color 0.2s ease;
 }
 
-.intro a:hover {
-  color: #ffffff;
+.contact-row a:hover {
+  color: #fff;
   text-decoration: underline;
 }
 
-/* Personal Profile Section */
-.intro + section {
-  padding: 24px 26px;
+.profile-intro {
+  padding: 23px 25px;
   border: 1px solid var(--border);
-  border-radius: 16px;
-  background: linear-gradient(135deg, #ffffff, #f6f9ff);
-  box-shadow: 0 5px 18px rgba(15, 35, 80, 0.04);
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #fff, #f9fbff);
 }
 
-.intro + section p {
-  color: #475569;
-  font-size: 0.95rem;
+.profile-intro p {
+  margin: 0;
+  color: #627188;
   line-height: 1.9;
 }
 
-/* Responsive */
 @media (max-width: 768px) {
   .intro {
-    margin: -32px -26px 34px;
-    padding: 48px 24px 40px;
+    margin: -30px -30px 30px;
+    padding: 45px 25px 36px;
   }
 }
 
 @media (max-width: 600px) {
   .intro {
-    margin: -23px -18px 30px;
-    padding: 43px 20px 36px;
-    border-radius: 0 0 16px 16px;
+    margin: -20px -17px 24px;
+    padding: 39px 17px 32px;
+    border-radius: 0 0 17px 17px;
   }
 
   .intro h1 {
-    font-size: 1.85rem;
-    letter-spacing: -0.7px;
+    font-size: 1.9rem;
   }
 
-  .intro p {
-    font-size: 0.83rem;
+  .intro-summary {
+    font-size: 0.86rem;
   }
 
-  .intro + section {
-    padding: 19px;
+  .contact-row {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .profile-intro {
+    padding: 18px;
   }
 }

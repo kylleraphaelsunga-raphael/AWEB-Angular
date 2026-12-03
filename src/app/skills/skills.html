@@ -1,14 +1,23 @@
+<section class="skills-section">
+  <div class="skills-heading">
+    <div>
+      <span class="eyebrow">WHAT I WORK WITH</span>
+      <h2 class="section-title">Key Skills</h2>
+    </div>
+    <span class="skills-note">Select a skill to interact</span>
+  </div>
 
-<section>
-  <h2 class="section-title">Key Skills</h2>
-  <ul>
+  <ul class="skills-grid">
     @for (skill of skills(); track skill) {
       <li>
         <button
           type="button"
           class="skill"
-          (click)="selectSkill(skill)">
+          (click)="selectSkill(skill)"
+        >
+          <span class="skill-dot"></span>
           {{ skill }}
+          <span class="skill-arrow">↗</span>
         </button>
       </li>
     }
